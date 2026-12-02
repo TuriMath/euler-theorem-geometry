@@ -1,27 +1,22 @@
-# <Theorem name>
+# Euler's theorem in geometry
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+For a triangle with circumcenter `O`, incenter `I`, circumradius `R` and inradius `r`, `|OI|² = R(R − 2r)`. It follows that `R ≥ 2r` (Euler's inequality), with equality if and only if the triangle is equilateral. The Lean statement is for a triangle in an arbitrary real inner product space torsor, using Mathlib's `Affine.Triangle`.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Euler's theorem in geometry" (Euler 1765, earlier Chapple 1746); Johnson, *Advanced Euclidean Geometry*; Dunham, *Euler: The Master of Us All*.
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/EulerTheoremGeometry/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+A direct algebraic proof in an inner product space, with no coordinates. The incenter weights are `r/hᵢ` (from Mathlib's definition). `hᵢ² d_{jk}²` is the Gram determinant at each vertex (via the altitude foot), and `4R²G = p²q²m²` comes from the circumcenter lying in the span; then `d² = R² − 2Rr` is a rational-function identity in the side lengths. For the equality case, `R = 2r` iff `O = I` iff the two linear equations on the incenter weights force `p = q = m`.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `Affine.Simplex.excenterWeights`, `Affine.Simplex.inradius_eq_abs_inv_sum`, `Affine.Simplex.incenter_eq_affineCombination`, `Affine.Simplex.inner_vsub_altitudeFoot_vsub_altitudeFoot_eq_zero`, `Affine.Simplex.dist_circumcenter_eq_circumradius`, `Affine.Simplex.circumradius_pos`, `Affine.Simplex.inradius_pos`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +24,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
