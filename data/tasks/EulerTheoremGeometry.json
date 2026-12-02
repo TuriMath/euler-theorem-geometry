@@ -1,0 +1,14 @@
+{
+  "slug": "EulerTheoremGeometry",
+  "issue": "TuriMath/euler-theorem-geometry#1",
+  "tier": 3,
+  "source": "Wikipedia, Euler's theorem in geometry (Johnson, Advanced Euclidean Geometry; Dunham, Euler: The Master of Us All)",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["Affine.Simplex.excenterWeights", "Affine.Simplex.inradius_eq_abs_inv_sum", "Affine.Simplex.incenter_eq_affineCombination", "Affine.Simplex.inner_vsub_altitudeFoot_vsub_altitudeFoot_eq_zero", "Affine.Simplex.dist_circumcenter_eq_circumradius", "Affine.Simplex.circumcenter_mem_affineSpan", "Affine.Simplex.circumradius_pos", "Affine.Simplex.inradius_pos", "Affine.Simplex.excenterWeights_empty_pos"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Direct algebraic proof in an inner product space, no coordinates. Incenter weights are r/h_i (from Mathlib's definition), h_i^2 d_jk^2 is the Gram determinant at each vertex (via the altitude foot), 4R^2 G = p^2 q^2 m^2 from the circumcenter lying in the span, then d^2 = R^2 - 2Rr is a rational-function identity in the side lengths. Equality case: R = 2r iff O = I iff the two linear equations on the incenter weights force p = q = m. Hardest part: bookkeeping of dist_comm and inner-product expansions."
+}
