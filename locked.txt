@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+af79cfd7d8870b1f794748f3986fe0c21ed7cdd2cb47af426640841b3df29124  Theorems/EulerTheoremGeometry/A.lean
+6ff49de5b4b8d20f1c5f8a2d050ff28056a49b62e405375594a306b27328ace3  Theorems/EulerTheoremGeometry/B.lean
+415f61021b7e5ffaca15fa125ce6967660dacc5ec046e11bf5a8d1dc2338b767  Theorems/EulerTheoremGeometry/Equiv.lean
